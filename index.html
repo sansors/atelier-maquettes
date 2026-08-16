@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Cinq directions graphiques pour un blog personnel consacre a l'electronique et au prototypage.">
+    <title>Maquettes du blog maker</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0d1013;
+        --panel: #171c21;
+        --panel-raised: #1d232a;
+        --line: #343d46;
+        --text: #f3f5f6;
+        --soft: #a8b1b9;
+        --accent: #f2c94c;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; color: var(--text); background: var(--bg); font: 16px/1.55 Arial, sans-serif; }
+      button, a { font: inherit; }
+      a { color: inherit; }
+      header {
+        position: sticky;
+        z-index: 5;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 20px clamp(20px, 4vw, 60px);
+        border-bottom: 1px solid var(--line);
+        background: rgb(13 16 19 / 94%);
+        backdrop-filter: blur(12px);
+      }
+      h1 { margin: 0; font-size: clamp(21px, 3vw, 34px); letter-spacing: -.035em; }
+      header p { margin: 3px 0 0; color: var(--soft); font-size: 13px; }
+      .switch { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: #080a0c; }
+      .switch button { min-height: 40px; padding: 6px 15px; border: 0; border-radius: 5px; color: var(--soft); background: transparent; cursor: pointer; }
+      .switch button[aria-pressed="true"] { color: #171717; background: var(--accent); font-weight: 700; }
+      main { width: min(calc(100% - 40px), 1450px); margin: 35px auto 70px; }
+      .intro { max-width: 72ch; margin: 0 0 28px; color: var(--soft); }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+      article { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+      article:last-child { grid-column: 1 / -1; }
+      .card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 19px; }
+      .card-head h2 { margin: 0; font-size: 17px; }
+      .card-head p { margin: 3px 0 0; color: var(--soft); font-size: 12px; }
+      .open { flex: 0 0 auto; padding: 8px 12px; border: 1px solid #596570; border-radius: 6px; text-decoration: none; font-size: 12px; }
+      .open:hover, .open:focus-visible { border-color: var(--accent); color: var(--accent); background: rgb(242 201 76 / 7%); }
+      .shot { height: 560px; overflow: auto; border-top: 1px solid var(--line); background: #080a0c; text-align: center; }
+      .shot img { display: block; width: 100%; height: auto; margin: 0 auto; }
+      body[data-view="mobile"] .shot { padding: 22px; background: var(--panel-raised); }
+      body[data-view="mobile"] .shot img { width: min(390px, 100%); box-shadow: 0 12px 35px rgb(0 0 0 / 45%); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+      @media (max-width: 760px) {
+        header { position: static; align-items: flex-start; flex-direction: column; }
+        .grid { grid-template-columns: 1fr; }
+        article:last-child { grid-column: auto; }
+        .shot { height: 500px; }
+      }
+    </style>
+  </head>
+  <body data-view="desktop">
+    <header>
+      <div>
+        <h1>Cinq directions pour l'atelier</h1>
+        <p>Le meme contenu, cinq identites visuelles autonomes.</p>
+      </div>
+      <div class="switch" aria-label="Format de previsualisation">
+        <button type="button" aria-pressed="true" data-view="desktop">Bureau</button>
+        <button type="button" aria-pressed="false" data-view="mobile">Mobile</button>
+      </div>
+    </header>
+    <main>
+      <p class="intro">Choisissez le format pour comparer les pages completes, puis ouvrez une maquette pour tester sa navigation, ses filtres et ses articles.</p>
+      <div class="grid">
+        <article data-id="01">
+          <div class="card-head"><div><h2>01 / Journal de Paillasse</h2><p>Editorial, quadrille, scientifique.</p></div><a class="open" href="themes/01-laboratoire/" target="_blank" rel="noopener">Explorer</a></div>
+          <div class="shot"><img src="assets/01-desktop.png" alt="Apercu du Journal de Paillasse"></div>
+        </article>
+        <article data-id="02">
+          <div class="card-head"><div><h2>02 / Manuel d'Atelier</h2><p>Industriel, norme, procedural.</p></div><a class="open" href="themes/02-manuel-atelier/" target="_blank" rel="noopener">Explorer</a></div>
+          <div class="shot"><img src="assets/02-desktop.png" alt="Apercu du Manuel d'Atelier"></div>
+        </article>
+        <article data-id="03">
+          <div class="card-head"><div><h2>03 / SOLDERMASK_</h2><p>Sombre, electronique, nocturne.</p></div><a class="open" href="themes/03-soldermask/" target="_blank" rel="noopener">Explorer</a></div>
+          <div class="shot"><img src="assets/03-desktop.png" alt="Apercu de Soldermask"></div>
+        </article>
+        <article data-id="04">
+          <div class="card-head"><div><h2>04 / Atelier Pop!</h2><p>Colore, accessible, chaleureux.</p></div><a class="open" href="themes/04-neo-sango/" target="_blank" rel="noopener">Explorer</a></div>
+          <div class="shot"><img src="assets/04-desktop.png" alt="Apercu d'Atelier Pop"></div>
+        </article>
+        <article data-id="05">
+          <div class="card-head"><div><h2>05 / MAKER.CAD</h2><p>Plans, calques et precision.</p></div><a class="open" href="themes/05-interface-cad/" target="_blank" rel="noopener">Explorer</a></div>
+          <div class="shot"><img src="assets/05-desktop.png" alt="Apercu de Maker CAD"></div>
+        </article>
+      </div>
+    </main>
+    <script>
+      const buttons = document.querySelectorAll('.switch [data-view]');
+      buttons.forEach((button) => button.addEventListener('click', () => {
+        const view = button.dataset.view;
+        document.body.dataset.view = view;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        document.querySelectorAll('article[data-id]').forEach((card) => {
+          card.querySelector('img').src = `assets/${card.dataset.id}-${view}.png`;
+        });
+      }));
+    </script>
+  </body>
+</html>
